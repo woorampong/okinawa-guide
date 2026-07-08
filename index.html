@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>재훈패밀리를 위한 일본 현지인 오키나와 숨겨진 관광명소</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#173B4C;      /* 류큐 쪽빛 */
+    --indigo-deep:#0E2833;
+    --terracotta:#BF4E30;  /* 붉은 기와 */
+    --terracotta-soft:#E07A54;
+    --sand:#F6EFDF;        /* 흰 모래 */
+    --sand-warm:#EFE4C9;
+    --teal:#0E7C7B;        /* 산호초 바다 */
+    --gold:#DE9E36;        /* 노을 */
+    --ink:#233238;
+    --paper:#FFFCF5;
+    --line: rgba(23,59,76,0.14);
+    --shadow: 0 14px 34px -18px rgba(14,40,51,0.45);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Noto Sans KR', sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  h1,h2,h3,.serif{ font-family:'Noto Serif KR', serif; }
+
+  /* ---------- Wave divider (signature motif: 산호초 파도) ---------- */
+  .wave{
+    display:block; width:100%; height:26px; line-height:0;
+  }
+  .wave svg{ width:100%; height:100%; display:block; }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    background: radial-gradient(120% 140% at 15% 0%, #1E4F63 0%, var(--indigo) 45%, var(--indigo-deep) 100%);
+    color:var(--sand);
+    padding: 64px 24px 84px;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, rgba(246,239,223,.35) 0, transparent 60%),
+      radial-gradient(2px 2px at 70% 15%, rgba(246,239,223,.25) 0, transparent 60%),
+      radial-gradient(1.5px 1.5px at 40% 70%, rgba(246,239,223,.3) 0, transparent 60%),
+      radial-gradient(1.5px 1.5px at 88% 55%, rgba(246,239,223,.25) 0, transparent 60%),
+      radial-gradient(1.5px 1.5px at 55% 45%, rgba(246,239,223,.2) 0, transparent 60%);
+    pointer-events:none;
+  }
+  .hero-inner{ position:relative; max-width:920px; margin:0 auto; text-align:center; }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:12.5px; letter-spacing:.22em; font-weight:700;
+    color:var(--gold); text-transform:uppercase; margin-bottom:22px;
+  }
+  .eyebrow::before,.eyebrow::after{ content:""; width:26px; height:1px; background:var(--gold); opacity:.7; }
+  h1.title{
+    font-size:clamp(28px, 5.4vw, 46px);
+    font-weight:900;
+    line-height:1.35;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  h1.title em{ font-style:normal; color:var(--terracotta-soft); }
+  .subtitle{
+    font-size:15.5px; color:rgba(246,239,223,.82); max-width:560px; margin:0 auto 30px;
+    font-weight:400;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px;
+    margin-top: 8px;
+  }
+  .hero-chip{
+    background:rgba(246,239,223,.08);
+    border:1px solid rgba(246,239,223,.25);
+    color:var(--sand);
+    padding:8px 16px; border-radius:100px; font-size:13px; font-weight:500;
+    backdrop-filter: blur(4px);
+  }
+  .hero-chip b{ color:var(--gold); font-weight:700; }
+
+  /* ---------- STICKY FILTER BAR ---------- */
+  .filterbar{
+    position:sticky; top:0; z-index:40;
+    background:rgba(255,252,245,.92);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:14px 16px;
+  }
+  .filterbar-inner{
+    max-width:1100px; margin:0 auto;
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:center;
+  }
+  .fbtn{
+    border:1.5px solid var(--indigo);
+    background:transparent;
+    color:var(--indigo);
+    padding:9px 18px;
+    border-radius:100px;
+    font-family:'Noto Sans KR',sans-serif;
+    font-weight:700; font-size:13.5px;
+    cursor:pointer;
+    transition:all .18s ease;
+    white-space:nowrap;
+  }
+  .fbtn:hover{ background:rgba(23,59,76,.08); }
+  .fbtn.active{ background:var(--indigo); color:var(--sand); }
+  .fbtn.active[data-cat="scenery"]{ background:var(--teal); border-color:var(--teal); }
+  .fbtn.active[data-cat="food"]{ background:var(--terracotta); border-color:var(--terracotta); }
+  .fbtn.active[data-cat="exp"]{ background:var(--gold); border-color:var(--gold); color:var(--indigo-deep); }
+  .search-mini{
+    margin-left:6px;
+    border:1.5px solid var(--line);
+    border-radius:100px;
+    padding:8px 16px;
+    font-family:'Noto Sans KR',sans-serif;
+    font-size:13.5px;
+    outline:none;
+    min-width:160px;
+    background:var(--paper);
+  }
+  .search-mini:focus{ border-color:var(--indigo); }
+
+  /* ---------- SECTIONS ---------- */
+  main{ max-width:1100px; margin:0 auto; padding:8px 20px 40px; }
+  .section-head{ padding:44px 4px 18px; text-align:center; }
+  .section-head .kicker{
+    font-size:12px; letter-spacing:.2em; font-weight:700; color:var(--teal); text-transform:uppercase;
+  }
+  .section-head h2{ font-size:26px; margin:8px 0 6px; }
+  .section-head p{ color:#5b6b71; font-size:14px; max-width:520px; margin:0 auto; }
+
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr));
+    gap:20px;
+    margin-top:18px;
+  }
+
+  /* ---------- CARD ---------- */
+  .card{
+    background:var(--paper);
+    border-radius:18px;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{ transform:translateY(-4px); box-shadow:0 20px 40px -18px rgba(14,40,51,.55); }
+  .card-media{
+    position:relative;
+    height:150px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--sand);
+    font-size:44px;
+  }
+  .card-media.scenery{ background:linear-gradient(135deg,#0E7C7B,#173B4C); }
+  .card-media.food{ background:linear-gradient(135deg,#BF4E30,#7A2E1D); }
+  .card-media.exp{ background:linear-gradient(135deg,#DE9E36,#BF4E30); }
+  .card-media .tagpill{
+    position:absolute; top:10px; left:10px;
+    background:rgba(14,40,51,.55);
+    color:#fff; font-size:11px; font-weight:700;
+    padding:5px 10px; border-radius:100px; letter-spacing:.02em;
+  }
+  .card-media .rate{
+    position:absolute; top:10px; right:10px;
+    background:rgba(255,252,245,.92); color:var(--indigo-deep);
+    font-size:12px; font-weight:800;
+    padding:5px 9px; border-radius:100px;
+    display:flex; align-items:center; gap:4px;
+  }
+  .card-body{ padding:16px 18px 18px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .card-body h3{ font-size:17px; margin:0; line-height:1.35; }
+  .card-body .jp-name{ font-size:12px; color:#8b9499; margin-top:-6px; }
+  .card-desc{ font-size:13.2px; color:#4b5a60; margin:0; }
+  .review-box{
+    background:var(--sand-warm); border-radius:10px; padding:10px 12px;
+    font-size:12.3px; color:#4c463a; position:relative;
+  }
+  .review-box b{ color:var(--terracotta); }
+
+  .dist-table{ display:flex; flex-direction:column; gap:5px; margin-top:2px; }
+  .dist-row{ display:flex; align-items:center; justify-content:space-between; font-size:12.5px; color:#4b5a60; }
+  .dist-row .lbl{ display:flex; align-items:center; gap:6px; font-weight:600; }
+  .dist-row .val{ font-weight:800; color:var(--indigo); font-family:'Noto Sans KR',sans-serif; }
+
+  .card-tags{ display:flex; flex-wrap:wrap; gap:6px; }
+  .tag{
+    font-size:11px; font-weight:700; padding:4px 9px; border-radius:100px;
+    background:rgba(23,59,76,.08); color:var(--indigo);
+  }
+
+  .card-actions{ display:flex; gap:8px; margin-top:auto; padding-top:6px; }
+  .maplink, .savebtn{
+    flex:1;
+    text-align:center;
+    text-decoration:none;
+    font-weight:700; font-size:12.8px;
+    padding:10px 10px; border-radius:10px;
+    cursor:pointer; border:none;
+    transition:opacity .15s ease;
+  }
+  .maplink{ background:var(--indigo); color:var(--sand); }
+  .maplink:hover{ opacity:.85; }
+  .savebtn{ background:transparent; border:1.5px solid var(--line); color:var(--indigo); }
+  .savebtn.saved{ background:var(--gold); border-color:var(--gold); color:var(--indigo-deep); }
+
+  .empty-msg{ text-align:center; padding:50px 10px; color:#8b9499; font-size:14px; }
+
+  /* ---------- ITINERARY ---------- */
+  .itin-wrap{
+    background:var(--indigo); border-radius:22px; color:var(--sand);
+    padding:36px 26px; margin-top:10px;
+  }
+  .itin-wrap .section-head{ padding-top:0; }
+  .itin-wrap .section-head h2{ color:var(--sand); }
+  .itin-wrap .section-head .kicker{ color:var(--gold); }
+  .itin-wrap .section-head p{ color:rgba(246,239,223,.75); }
+  .itin-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:22px; }
+  .itin-day{
+    background:rgba(246,239,223,.06);
+    border:1px solid rgba(246,239,223,.18);
+    border-radius:14px; padding:16px 16px 18px;
+  }
+  .itin-day .dnum{ font-size:11px; letter-spacing:.15em; color:var(--gold); font-weight:700; }
+  .itin-day h4{ margin:6px 0 10px; font-size:15px; font-family:'Noto Serif KR',serif; }
+  .itin-day ul{ margin:0; padding-left:16px; font-size:12.6px; color:rgba(246,239,223,.85); }
+  .itin-day li{ margin-bottom:5px; }
+  .itin-note{ margin-top:20px; font-size:12.3px; color:rgba(246,239,223,.6); text-align:center; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center; padding:40px 20px 50px; color:#8b9499; font-size:12.5px;
+  }
+  footer a{ color:var(--teal); }
+
+  /* ---------- BACK TO TOP ---------- */
+  #toTop{
+    position:fixed; right:18px; bottom:18px; z-index:50;
+    width:44px; height:44px; border-radius:50%;
+    background:var(--indigo); color:var(--sand); border:none;
+    box-shadow:var(--shadow); cursor:pointer; font-size:18px;
+    opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+  }
+  #toTop.show{ opacity:1; pointer-events:auto; }
+  #toTop:hover{ transform:translateY(-2px); }
+
+  @media (max-width:560px){
+    header.hero{ padding:48px 18px 70px; }
+    .itin-wrap{ padding:26px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Okinawa Hidden Gems Guide</div>
+    <h1 class="title">재훈패밀리를 위한<br>일본 현지인 <em>오키나와 숨겨진</em> 관광명소</h1>
+    <p class="subtitle">유명 관광지 대신, 오키나와 현지인의 블로그와 SNS에서만 회자되던 진짜 로컬 스팟 30곳. 6살 딸과 함께하는 4박 5일 렌터카 여행을 위해 엄선했습니다.</p>
+    <div class="hero-meta">
+      <span class="hero-chip">📍 숙소 <b>류큐호텔&리조트 (명성비치)</b></span>
+      <span class="hero-chip">🚗 <b>렌터카</b> 3인 가족여행</span>
+      <span class="hero-chip">🗓 <b>4박 5일</b></span>
+      <span class="hero-chip">👧 <b>6세</b> 아이 동반</span>
+    </div>
+  </div>
+</header>
+<div class="wave">
+  <svg viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0,14 C150,26 350,0 600,12 C850,24 1050,2 1200,14 L1200,26 L0,26 Z" fill="#F6EFDF"></path></svg>
+</div>
+
+<nav class="filterbar">
+  <div class="filterbar-inner">
+    <button class="fbtn active" data-cat="all">전체 30</button>
+    <button class="fbtn" data-cat="scenery">🌅 경치</button>
+    <button class="fbtn" data-cat="food">🍜 음식</button>
+    <button class="fbtn" data-cat="exp">🎨 체험</button>
+    <input class="search-mini" id="searchBox" type="text" placeholder="🔍 지역/이름 검색...">
+  </div>
+</nav>
+
+<main>
+
+  <div class="section-head">
+    <div class="kicker">Local's Pick</div>
+    <h2>숨겨진 명소 30선</h2>
+    <p>공항 · 류큐호텔&리조트 · 나하 시내 세 기준점에서 자동차 소요시간을 함께 표기했습니다. 카드를 클릭하면 구글맵으로 바로 연결됩니다.</p>
+  </div>
+
+  <div class="grid" id="cardGrid"></div>
+  <p class="empty-msg" id="emptyMsg" style="display:none;">검색 결과가 없습니다. 다른 키워드로 찾아보세요.</p>
+
+  <div class="itin-wrap">
+    <div class="section-head">
+      <div class="kicker">Suggested Flow</div>
+      <h2>4박 5일 추천 동선 가이드</h2>
+      <p>류큐호텔&리조트(명성비치)를 기준으로 동선 낭비를 최소화한 참고용 일정입니다. 아이 컨디션에 맞춰 자유롭게 조정하세요.</p>
+    </div>
+    <div class="itin-grid" id="itinGrid"></div>
+    <p class="itin-note">※ 이동시간은 도로 상황에 따라 달라질 수 있으니 여유 있게 계획하세요. 오키나와는 하부(독사)가 서식하니 야간 산책로에서는 손전등을 꼭 챙기세요.</p>
+  </div>
+
+</main>
+
+<button id="toTop" aria-label="맨 위로">↑</button>
+
+<footer>
+  <p>본 가이드는 일본 현지 블로그·여행 매체 및 Google 지도 리뷰를 바탕으로 제작되었습니다. 영업시간·요금은 방문 전 반드시 재확인하세요.</p>
+  <p>Made for 재훈패밀리 · Okinawa 2026</p>
+</footer>
+
+<script>
+/* =========================================================
+   DATA — 30 hidden-gem spots researched from Japanese blogs
+   & verified against Google Maps ratings/reviews
+   ========================================================= */
+const SPOTS = [
+// ---------------- 경치 (SCENERY) ----------------
+{
+  id:1, cat:"scenery", icon:"🌊", name:"카후반타 (果報バンタ)", jp:"果報バンタ / うるま市",
+  desc:"'행운의 벼랑'이라는 뜻의 절벽 전망대. 시간대에 따라 에메랄드빛에서 코발트블루까지 변하는 바다 그러데이션이 압권이다.",
+  review:"방문객들은 절벽 위 풍경이 사진보다 훨씬 압도적이라 입을 모읍니다. 무료주차와 완만한 산책로 덕분에 아이와 걷기에도 부담 없다는 후기가 많아요.",
+  rating:4.6, reviews:3456,
+  dist:{airport:65, hotel:70, naha:60},
+  tags:["절벽뷰","무료","아이동반OK"],
+  lat:26.360673, lng:127.992261, placeId:"ChIJ45Ky6--n5TQRixQMqWXGxJ8"
+},
+{
+  id:2, cat:"scenery", icon:"🌉", name:"야케나 해협 전망대 (屋慶名展望台)", jp:"屋慶名展望台 / うるま市",
+  desc:"가쓰렌반도 끝자락, 야부치지마와 코발트빛 해협을 한눈에 담는 전망대. 새 오키나와 관광명소 35선에도 꼽혔지만 여전히 한산하다.",
+  review:"탁 트인 전망에 대한 호평이 많지만, 계단이 다소 가파르고 관리가 들쑥날쑥하다는 의견도 있어 편한 신발을 추천해요.",
+  rating:3.8, reviews:148,
+  dist:{airport:60, hotel:65, naha:55},
+  tags:["전망대","무료","숨은명소"],
+  lat:26.318580, lng:127.918080, placeId:"ChIJSWAg11sJ5TQRLTFzzXVxbzk"
+},
+{
+  id:3, cat:"scenery", icon:"🌄", name:"지넨미사키 공원 (知念岬公園)", jp:"知念岬公園 / 南城市",
+  desc:"태평양과 신의 섬 구다카섬을 마주보는 남부 대표 절경 포인트. 조명이 없어 밤엔 은하수 관측 명소로도 유명하다.",
+  review:"이른 아침 일출 명소로 인기가 높고, 넓은 잔디밭이 있어 아이와 산책하기 좋다는 평이 많습니다. 반려견 동반 방문객도 많아요.",
+  rating:4.4, reviews:6225,
+  dist:{airport:50, hotel:10, naha:40},
+  tags:["일출","별빛","호텔근처"],
+  lat:26.167338, lng:127.828924, placeId:"ChIJGRP4dcBx5TQR2fy_PziIymI"
+},
+{
+  id:4, cat:"scenery", icon:"🏝️", name:"이케이비치 (伊計ビーチ)", jp:"伊計ビーチ / うるま市",
+  desc:"해중도로를 건너 도착하는 작은 섬의 해변. 입장료가 있지만 한산하고 투명도 높은 바다로 만족도가 높다.",
+  review:"입장료가 다소 아깝다는 의견도 있지만, 대부분은 한적하고 맑은 물빛에 놀랐다는 반응이에요. 화장실·주차장도 잘 갖춰져 있습니다.",
+  rating:3.7, reviews:1805,
+  dist:{airport:90, hotel:95, naha:85},
+  tags:["해변","드라이브코스","유료"],
+  lat:26.387898, lng:127.991486, placeId:"ChIJVfbEKReo5TQRjF6949H7Odg"
+},
+{
+  id:5, cat:"scenery", icon:"🐚", name:"미바루 비치 (新原ビーチ)", jp:"新原ビーチ / 南城市",
+  desc:"리조트 개발이 되지 않은 천연 해변. 조개껍데기와 산호 조각이 섞인 독특한 모래사장이 특징이다. 호텔에서 5분 거리.",
+  review:"나하에서 버스로도 올 수 있을 만큼 한적하고, 해변 바로 앞 식당·화장실이 있어 가족 단위 방문에 편리하다는 평가입니다.",
+  rating:4.2, reviews:1765,
+  dist:{airport:40, hotel:5, naha:35},
+  tags:["천연해변","호텔근처","글라스보트"],
+  lat:26.134499, lng:127.791337, placeId:"ChIJVXBnnepv5TQRdDAwNwK8kVg"
+},
+{
+  id:6, cat:"scenery", icon:"⛰️", name:"페리의 깃발바위 (ペリーの旗立岩)", jp:"中城ハンタ道 / 中城村",
+  desc:"류큐 왕조시대 옛길 '나카구스쿠 한타미치'를 따라가면 만나는 역사 스팟. 페리 제독의 함대가 상륙했다는 전설이 있다.",
+  review:"잘 알려지지 않아 한적하고, 태평양을 내려다보는 전망이 뜻밖의 감동을 준다는 후기입니다. 접근로에 잡초가 있어 다소 거칠 수 있어요.",
+  rating:4.0, reviews:34,
+  dist:{airport:35, hotel:25, naha:25},
+  tags:["역사산책","숨은명소","무료"],
+  lat:26.275529, lng:127.788189, placeId:"ChIJ3xlATrUS5TQRCiMx2IB3pE8"
+},
+{
+  id:7, cat:"scenery", icon:"⛪", name:"미션비치 (ミッションビーチ)", jp:"ミッションビーチ / 恩納村",
+  desc:"미국 선교회가 소유했던 사유 해변으로, 언덕 위 교회가 이름의 유래. 곱고 새하얀 모래와 높은 수질로 유명하다.",
+  review:"관리가 잘 된 프라이빗 비치라는 평이 많고, 유료지만 그만큼 쾌적하다는 반응입니다. 아이 동반 방문 후기도 다수 있어요.",
+  rating:4.3, reviews:302,
+  dist:{airport:70, hotel:60, naha:60},
+  tags:["프라이빗비치","유료","스노클링"],
+  lat:26.518808, lng:127.907292, placeId:"ChIJSb4mInYB5TQRhJ1Xzj_Nhcs"
+},
+{
+  id:8, cat:"scenery", icon:"🪨", name:"다이세키린잔 (大石林山)", jp:"大石林山 / 国頭村",
+  desc:"약 2억 년 전 형성된 석회암 카르스트 지형이 펼쳐지는 얀바루 국립공원의 성지. 잘 정비된 트레킹 코스가 있다.",
+  review:"난이도가 낮고 오디오 가이드가 잘 되어 있어 가족 단위로도 무리 없이 즐길 수 있다는 평이 많습니다. 입장료는 다소 있는 편이에요.",
+  rating:4.5, reviews:2908,
+  dist:{airport:100, hotel:110, naha:95},
+  tags:["트레킹","자연","북부"],
+  lat:26.861402, lng:128.254569, placeId:"ChIJcRING21s5DQR2IzDT3jw1hQ"
+},
+{
+  id:9, cat:"scenery", icon:"🏙️", name:"우라소에 대공원 전망대", jp:"浦添大公園展望台 / 浦添市",
+  desc:"우라조에 시내를 한눈에 내려다보는 전망대로, 맑은 날엔 슈리성까지 보인다. 1층 오키나와 소바 가게도 현지인들에게 인기.",
+  review:"탁 트인 전망과 함께 쉴 수 있는 벤치, 근처 놀이터까지 있어 아이와 들르기 좋은 곳이라는 평이 많습니다.",
+  rating:4.3, reviews:41,
+  dist:{airport:25, hotel:40, naha:15},
+  tags:["전망대","무료","놀이터"],
+  lat:26.254145, lng:127.725223, placeId:"ChIJd0kDdYBs5TQRGy2H93cfv3s"
+},
+{
+  id:10, cat:"scenery", icon:"🗼", name:"잔파곶 (残波岬)", jp:"残波岬 / 読谷村",
+  desc:"본섬 중부를 대표하는 절벽 명소로 하얀 등대가 상징. 일몰 명소이자 밤에는 별빛 관측지로도 손꼽힌다.",
+  review:"해질 무렵 하늘빛의 드라마틱한 변화에 대한 찬사가 많고 웨딩 촬영지로도 인기예요. 절벽 근처라 안전에 유의해야 한다는 조언도 있습니다.",
+  rating:4.4, reviews:1845,
+  dist:{airport:50, hotel:55, naha:45},
+  tags:["일몰","별빛","등대"],
+  lat:26.441543, lng:127.712930, placeId:"ChIJ6y12xkcX5TQRX4pAIu5g0I8"
+},
+
+// ---------------- 음식 (FOOD) ----------------
+{
+  id:11, cat:"food", icon:"🌶️", name:"카페 쿠루쿠마 (カフェくるくま)", jp:"カフェくるくま / 南城市",
+  desc:"지넨 식물공장 옆에 자리한 태국 퓨전 레스토랑. 탁 트인 오션뷰와 제대로 매콤한 그린커리로 입소문이 났다.",
+  review:"매운맛을 확실히 낸다는 평이 많고 아이용 메뉴도 준비돼 가족 방문에 좋다는 후기입니다. 인기가 많아 대기시간은 감안해야 해요.",
+  rating:4.3, reviews:2748,
+  dist:{airport:35, hotel:10, naha:30},
+  tags:["오션뷰","태국음식","호텔근처"],
+  lat:26.162122, lng:127.812378, placeId:"ChIJryHIzt5x5TQRbtaIW7AS-WU"
+},
+{
+  id:12, cat:"food", icon:"☕", name:"하마베노차야 (浜辺の茶屋)", jp:"浜辺の茶屋 / 南城市",
+  desc:"미바루 해변 절벽 위에 자리한 오션뷰 카페. 이른 아침부터 문을 열어 조식 명소로도 유명하다.",
+  review:"탁 트인 바다 전망과 여유로운 분위기에 대한 만족도가 높고, 사장님의 친절한 응대에 대한 후기도 눈에 띕니다.",
+  rating:4.4, reviews:2290,
+  dist:{airport:40, hotel:5, naha:35},
+  tags:["오션뷰카페","조식","호텔근처"],
+  lat:26.133531, lng:127.784646, placeId:"ChIJAQCB-chv5TQRr3JnMK-hXcE"
+},
+{
+  id:13, cat:"food", icon:"🍤", name:"카리카 식당 (食堂かりか)", jp:"食堂かりか / 南城市",
+  desc:"미바루 해변 바로 앞의 작은 식당으로 현지인 추천 맛집. 네팔식 커리 등 이색 메뉴도 함께 즐길 수 있다.",
+  review:"해변 바로 앞 입지와 정성스러운 음식에 대한 호평이 많고, 파라솔 대여도 가능해 해변 나들이와 함께 즐기기 좋습니다.",
+  rating:4.3, reviews:345,
+  dist:{airport:40, hotel:5, naha:35},
+  tags:["해변맛집","호텔근처","이색메뉴"],
+  lat:26.133841, lng:127.788522, placeId:"ChIJCQIEpOpv5TQReYRSdYYJ9IM"
+},
+{
+  id:14, cat:"food", icon:"🍜", name:"미야자토 소바 (宮里そば)", jp:"宮里そば / 名護市",
+  desc:"나고시의 오키나와 소바 노포로, 관광객보다 현지인 비중이 훨씬 높은 진짜 로컬 맛집.",
+  review:"진한 육수와 부드러운 삼겹살 토핑에 대한 만족도가 높습니다. 자판기 주문 방식이라 미리 알고 가면 훨씬 편해요.",
+  rating:4.2, reviews:2457,
+  dist:{airport:75, hotel:85, naha:70},
+  tags:["소바노포","현지맛집","가성비"],
+  lat:26.593978, lng:127.970714, placeId:"ChIJk9ytLWT_5DQRXxatamU7ZrI"
+},
+{
+  id:15, cat:"food", icon:"🍲", name:"모토부 소바 (本部そば)", jp:"本部そば / 本部町",
+  desc:"본부항 근처 소박한 소바 식당으로, 사시미 정식 등 알찬 세트 메뉴가 현지인들 사이에서 인기다.",
+  review:"가성비와 맛 모두 만족스럽다는 후기가 압도적이며, 현지인들로 붐비는 모습을 직접 목격했다는 리뷰가 많습니다.",
+  rating:4.2, reviews:387,
+  dist:{airport:90, hotel:100, naha:85},
+  tags:["소바","가성비","현지인맛집"],
+  lat:26.639594, lng:127.881416, placeId:"ChIJd6zDow_85DQRs0P_A9QYv6Y"
+},
+{
+  id:16, cat:"food", icon:"🏮", name:"사카에마치 시장 (栄町市場)", jp:"栄町市場 / 那覇市",
+  desc:"1955년부터 이어진 나하의 오래된 시장 골목. 낮에는 채소·정육점, 밤에는 이자카야 거리로 변신한다.",
+  review:"영어 메뉴는 없지만 정겨운 분위기 속에서 현지인처럼 골목 술집 순례를 즐길 수 있다는 평이 많습니다.",
+  rating:4.1, reviews:789,
+  dist:{airport:15, hotel:35, naha:5},
+  tags:["로컬시장","이자카야","나하시내"],
+  lat:26.217275, lng:127.696747, placeId:"ChIJAQDsBmRp5TQR9e89nmOJv8g"
+},
+{
+  id:17, cat:"food", icon:"🍚", name:"하나가사 식당 (花笠食堂)", jp:"花笠食堂 / 那覇市",
+  desc:"국제거리 인근 아케이드에 위치한 정겨운 정식집. 할머니들이 직접 만드는 가정식이 특징이다.",
+  review:"가성비 좋은 세트메뉴와 정겨운 서비스에 대한 호평이 많으며, 영어 메뉴도 있어 외국인 방문객도 편하게 이용할 수 있어요.",
+  rating:3.8, reviews:1372,
+  dist:{airport:15, hotel:35, naha:5},
+  tags:["가정식","가성비","국제거리"],
+  lat:26.214984, lng:127.688860, placeId:"ChIJL_vfgXBp5TQRwCFC1lgW07A"
+},
+{
+  id:18, cat:"food", icon:"🥩", name:"샘즈 바이 더 씨 (サムズ バイ ザ シー)", jp:"泡瀬店 / 沖縄市",
+  desc:"아와세 해안에 위치한 하와이안 스타일 스테이크 하우스로 수프·샐러드부터 이어지는 코스요리 형식이 특징이다.",
+  review:"커리수프와 랍스터에 대한 칭찬이 많고, 생일 등 특별한 날 방문하기 좋다는 평이 많습니다. 인기가 많아 예약을 추천해요.",
+  rating:4.3, reviews:1588,
+  dist:{airport:45, hotel:55, naha:40},
+  tags:["스테이크","기념일","코스요리"],
+  lat:26.320306, lng:127.840907, placeId:"ChIJVVXxc8gN5TQRlqIK80yvQCE"
+},
+{
+  id:19, cat:"food", icon:"🐟", name:"아군차 (あぐん茶)", jp:"あぐん茶 / 那覇市前島",
+  desc:"마에지마의 이자카야로 그날그날 잡은 신선한 활어회와 오키나와 향토요리가 자랑거리다.",
+  review:"신선도 높은 회와 향토 요리에 대한 만족도가 높고, 친절한 서비스에 대한 후기도 눈에 띕니다. 예약 없이도 방문 가능했다는 평이 있어요.",
+  rating:4.4, reviews:401,
+  dist:{airport:15, hotel:35, naha:5},
+  tags:["이자카야","활어회","나하시내"],
+  lat:26.222193, lng:127.684378, placeId:"ChIJ2U-C235p5TQRSkthzGaXzN4"
+},
+{
+  id:20, cat:"food", icon:"🍥", name:"킨치치 소바 (きんちち そば)", jp:"きんちち そば / 読谷村",
+  desc:"요미탄의 작은 쇼핑몰 안에 숨어있는 소바 맛집으로 현지인과 여행자 모두에게 사랑받는다.",
+  review:"진한 육수와 쫄깃한 면발에 대한 극찬이 이어지며, 아기 의자 등 아이 동반 손님을 위한 배려도 잘 되어 있다는 후기입니다.",
+  rating:4.4, reviews:95,
+  dist:{airport:50, hotel:55, naha:45},
+  tags:["소바","숨은맛집","아이동반OK"],
+  lat:26.408720, lng:127.716521, placeId:"ChIJu2LYZHIX5TQRsLwUtN_UjFk"
+},
+
+// ---------------- 체험 (EXPERIENCE) ----------------
+{
+  id:21, cat:"exp", icon:"🕳️", name:"간가라 계곡 (ガンガラーの谷)", jp:"ガンガラーの谷 / 南城市",
+  desc:"종유동굴이 무너져 생긴 계곡을 가이드와 함께 탐험하는 투어. 오키나와 최고(最古)의 인류 화석이 발견된 장소이기도 하다.",
+  review:"가이드 투어가 일본어로만 진행되지만 영문 자료가 잘 준비되어 있어 큰 불편이 없다는 평이 많고, 신비로운 분위기에 대한 만족도가 높습니다.",
+  rating:4.5, reviews:4131,
+  dist:{airport:30, hotel:10, naha:25},
+  tags:["가이드투어","호텔근처","자연동굴"],
+  lat:26.141889, lng:127.746906, placeId:"ChIJmamfTmlv5TQR1kOHmcbH0Ao"
+},
+{
+  id:22, cat:"exp", icon:"🐱", name:"오지마섬 (奥武島)", jp:"奥武島 / 南城市",
+  desc:"다리로 연결된 작은 섬으로, 곳곳을 자유롭게 돌아다니는 고양이들과 신선한 튀김(天ぷら) 맛집으로 유명하다.",
+  review:"규모는 작지만 정겨운 어촌 분위기와 맛있는 튀김에 대한 후기가 많고, 아이와 가볍게 산책하기 좋은 곳으로 꼽힙니다.",
+  rating:4.4, reviews:456,
+  dist:{airport:30, hotel:10, naha:25},
+  tags:["고양이섬","튀김맛집","호텔근처"],
+  lat:26.129321, lng:127.772455, placeId:"ChIJfz4dP5tv5TQRR7i-2XFu5bw"
+},
+{
+  id:23, cat:"exp", icon:"🏺", name:"야치문의 마을 (やちむんの里)", jp:"やちむんの里 / 読谷村",
+  desc:"요미탄 마을에 자리한 도예촌으로, 19개의 공방과 갤러리가 모여 있는 오키나와 전통 도자기 마을이다.",
+  review:"장인들의 작업 과정을 가까이서 볼 수 있어 특별하다는 평이 많고, 곳곳에 숨어있는 고양이를 찾는 재미도 있다는 후기가 있습니다.",
+  rating:4.2, reviews:2559,
+  dist:{airport:50, hotel:55, naha:45},
+  tags:["도예마을","공방투어","기념품"],
+  lat:26.407682, lng:127.754049, placeId:"ChIJk-6fnD0R5TQR6rFMH_YRWgc"
+},
+{
+  id:24, cat:"exp", icon:"🐃", name:"비오스의 언덕 (ビオスの丘)", jp:"ビオスの丘 / うるま市",
+  desc:"아열대 식물로 둘러싸인 자연 테마파크로, 물소가 끄는 수레와 잔잔한 보트 투어가 인기다.",
+  review:"잔잔한 뱃놀이와 동물 먹이주기 체험에 대한 만족도가 높은 편이며, 놀이시설 자체는 소박한 편이라는 의견도 있습니다.",
+  rating:4.2, reviews:3316,
+  dist:{airport:55, hotel:60, naha:50},
+  tags:["자연테마파크","보트투어","동물체험"],
+  lat:26.421776, lng:127.796585, placeId:"ChIJ6QGtahAQ5TQRNzWbOSJf9P8"
+},
+{
+  id:25, cat:"exp", icon:"🛶", name:"게사시강 맹그로브 카누투어", jp:"慶佐次川マングローブカヌーツアー / 東村",
+  desc:"얀바루의 게사시강에서 즐기는 맹그로브 카누 투어. 3세부터 참여 가능해 어린아이도 안심하고 즐길 수 있다.",
+  review:"가이드의 전문성과 친절함에 대한 칭찬이 많고, 희귀 동식물을 직접 관찰할 수 있는 특별한 경험이라는 후기가 많습니다.",
+  rating:4.6, reviews:223,
+  dist:{airport:100, hotel:110, naha:95},
+  tags:["카누투어","3세부터","자연체험"],
+  lat:26.602471, lng:128.143677, placeId:"ChIJFYH_XdRR5DQRI68wbqNn7Dc"
+},
+{
+  id:26, cat:"exp", icon:"🔮", name:"류큐 글라스무라 (琉球ガラス村)", jp:"琉球ガラス村 / 糸満市",
+  desc:"이토만시의 류큐 유리 공방 겸 박물관으로, 직접 유리공예를 체험할 수 있는 체험형 관광지다.",
+  review:"예상보다 훨씬 알찬 구성에 놀랐다는 후기가 많고, 6세 이상부터 체험이 가능해 가족 단위 방문에 적합하다는 평입니다.",
+  rating:4.0, reviews:4159,
+  dist:{airport:20, hotel:20, naha:25},
+  tags:["유리공예체험","6세부터","박물관"],
+  lat:26.097623, lng:127.677175, placeId:"ChIJqwNytRxn5TQRfL7OFx6hlYk"
+},
+{
+  id:27, cat:"exp", icon:"🎨", name:"시사 색칠 체험 히데보", jp:"手作り工房 History / 読谷村",
+  desc:"무라사키무라 테마파크 내 공방으로, 나만의 시사(수호신 조각상)를 직접 색칠하는 체험이 인기다.",
+  review:"아이들이 특히 좋아한다는 후기가 많고, 완성된 시사는 여행의 특별한 기념품이 된다는 평이 많습니다.",
+  rating:4.5, reviews:24,
+  dist:{airport:50, hotel:55, naha:45},
+  tags:["시사페인팅","아이체험","기념품제작"],
+  lat:26.407355, lng:127.718431, placeId:"ChIJl1d0-80W5TQRRmxhD7jgEOg"
+},
+{
+  id:28, cat:"exp", icon:"✨", name:"코우리섬 별빛 포토투어", jp:"星空フォトツアー / 今帰仁村 古宇利島",
+  desc:"코우리섬 해변에서 진행되는 전문 사진작가 동반 별빛 포토투어. 은하수를 배경으로 한 가족사진을 남길 수 있다.",
+  review:"구름 낀 날에도 최선을 다해 촬영해준다는 극찬이 이어지며, 평점이 매우 높은 이색 체험으로 꼽힙니다.",
+  rating:4.9, reviews:87,
+  dist:{airport:110, hotel:120, naha:105},
+  tags:["별빛투어","가족사진","북부"],
+  lat:26.695456, lng:128.022120, placeId:"ChIJH0S2oUpZ5DQRuSk2vzCejgY"
+},
+{
+  id:29, cat:"exp", icon:"✈️", name:"우미카지테라스 세나가지마", jp:"ウミカジテラス瀬長島 / 豊見城市",
+  desc:"공항 바로 옆 세나가섬에 조성된 하얀 지중해풍 상업지구로, 노을과 함께 이착륙하는 비행기를 가까이서 볼 수 있다.",
+  review:"산토리니를 연상시키는 새하얀 건물과 노을 풍경에 대한 감탄이 많고, 여행 마지막 날 공항 가기 전 들르기 좋은 곳으로 인기입니다.",
+  rating:4.3, reviews:22415,
+  dist:{airport:10, hotel:45, naha:20},
+  tags:["쇼핑거리","노을명소","공항근처"],
+  lat:26.176660, lng:127.640437, placeId:"ChIJTXE7iR5o5TQRuIMt_jUINqU"
+},
+{
+  id:30, cat:"exp", icon:"🐯", name:"츠보야 야치문 시사 체험", jp:"壺屋やちむん通り 手作り道場 / 那覇市",
+  desc:"나하 시내 츠보야 야치문 거리, 400년 역사를 가진 도예 마을에서 즐기는 시사(수호신) 만들기 체험.",
+  review:"일본어를 못해도 친절한 강사의 안내로 무리 없이 완성할 수 있었다는 후기가 많고, 오키나와 대표 기념품으로 최고라는 평이 많습니다.",
+  rating:4.6, reviews:46,
+  dist:{airport:15, hotel:35, naha:5},
+  tags:["시사만들기","나하시내","400년역사"],
+  lat:26.213535, lng:127.692120, placeId:"ChIJS77g529p5TQRrGKByeYu8Tw"
+}
+];
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+const catLabel = { scenery:"경치", food:"음식", exp:"체험" };
+const grid = document.getElementById('cardGrid');
+const emptyMsg = document.getElementById('emptyMsg');
+
+function mapsUrl(spot){
+  return `https://www.google.com/maps/search/?api=1&query=${spot.lat},${spot.lng}&query_place_id=${spot.placeId}`;
+}
+
+function renderCards(list){
+  grid.innerHTML = "";
+  if(list.length === 0){ emptyMsg.style.display = "block"; return; }
+  emptyMsg.style.display = "none";
+
+  list.forEach(spot=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    const saved = isSaved(spot.id);
+    card.innerHTML = `
+      <a class="card-media ${spot.cat}" href="${mapsUrl(spot)}" target="_blank" rel="noopener" title="구글맵에서 열기">
+        <span class="tagpill">${catLabel[spot.cat]}</span>
+        <span class="rate">⭐ ${spot.rating.toFixed(1)} <span style="font-weight:500;opacity:.7">(${spot.reviews.toLocaleString()})</span></span>
+        <span>${spot.icon}</span>
+      </a>
+      <div class="card-body">
+        <h3>${spot.name}</h3>
+        <div class="jp-name">${spot.jp}</div>
+        <p class="card-desc">${spot.desc}</p>
+        <div class="review-box"><b>💬 구글맵 리뷰 요약</b><br>${spot.review}</div>
+        <div class="dist-table">
+          <div class="dist-row"><span class="lbl">✈️ 공항</span><span class="val">차량 약 ${spot.dist.airport}분</span></div>
+          <div class="dist-row"><span class="lbl">🏨 류큐호텔&리조트</span><span class="val">차량 약 ${spot.dist.hotel}분</span></div>
+          <div class="dist-row"><span class="lbl">🏙️ 나하 시내</span><span class="val">차량 약 ${spot.dist.naha}분</span></div>
+        </div>
+        <div class="card-tags">${spot.tags.map(t=>`<span class="tag">#${t}</span>`).join('')}</div>
+        <div class="card-actions">
+          <a class="maplink" href="${mapsUrl(spot)}" target="_blank" rel="noopener">📍 구글맵 열기</a>
+          <button class="savebtn ${saved?'saved':''}" data-id="${spot.id}">${saved?'💛 찜함':'🤍 찜하기'}</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  document.querySelectorAll('.savebtn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = Number(btn.dataset.id);
+      toggleSaved(id);
+      const nowSaved = isSaved(id);
+      btn.classList.toggle('saved', nowSaved);
+      btn.textContent = nowSaved ? '💛 찜함' : '🤍 찜하기';
+    });
+  });
+}
+
+/* Saved (localStorage) */
+function getSaved(){
+  try{ return JSON.parse(localStorage.getItem('okinawa_saved')||'[]'); }catch(e){ return []; }
+}
+function isSaved(id){ return getSaved().includes(id); }
+function toggleSaved(id){
+  let s = getSaved();
+  if(s.includes(id)) s = s.filter(x=>x!==id);
+  else s.push(id);
+  localStorage.setItem('okinawa_saved', JSON.stringify(s));
+}
+
+/* Filter + Search */
+let currentCat = 'all';
+function applyFilter(){
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  let list = SPOTS.filter(s => currentCat==='all' || s.cat===currentCat);
+  if(q){
+    list = list.filter(s =>
+      s.name.toLowerCase().includes(q) ||
+      s.jp.toLowerCase().includes(q) ||
+      s.tags.some(t=>t.toLowerCase().includes(q))
+    );
+  }
+  renderCards(list);
+}
+document.querySelectorAll('.fbtn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    applyFilter();
+  });
+});
+document.getElementById('searchBox').addEventListener('input', applyFilter);
+
+renderCards(SPOTS);
+
+/* =========================================================
+   ITINERARY (reference-only, editable)
+   ========================================================= */
+const ITINERARY = [
+  { d:"DAY 1", t:"도착 · 호텔 주변 적응", items:[
+    "나하공항 → 렌터카 픽업",
+    "미바루 비치 & 카리카 식당에서 늦은 점심",
+    "지넨미사키 공원 산책 & 노을 감상",
+    "카페 쿠루쿠마에서 저녁"
+  ]},
+  { d:"DAY 2", t:"남부 로컬 탐방", items:[
+    "간가라 계곡 가이드 투어(오전 예약 추천)",
+    "오지마섬(고양이섬) 튀김 점심",
+    "류큐 글라스무라 유리공예 체험",
+    "저녁은 나하 시내 아군차 or 사카에마치 시장"
+  ]},
+  { d:"DAY 3", t:"중부 절경 드라이브", items:[
+    "카후반타 & 야케나 해협 전망대",
+    "비오스의 언덕 보트 투어",
+    "잔파곶 일몰 감상",
+    "킨치치 소바로 저녁"
+  ]},
+  { d:"DAY 4", t:"체험 & 시사 만들기", items:[
+    "야치문의 마을 도예 구경",
+    "시사 색칠 체험 히데보",
+    "저녁은 하마베노차야에서 여유롭게",
+    "지넨미사키에서 별빛 감상"
+  ]},
+  { d:"DAY 5", t:"출국일", items:[
+    "츠보야 야치문 거리 마지막 기념품 쇼핑",
+    "우미카지테라스에서 점심 & 노을",
+    "렌터카 반납 후 공항 이동(여유 2시간 권장)"
+  ]}
+];
+const itinGrid = document.getElementById('itinGrid');
+ITINERARY.forEach(day=>{
+  const el = document.createElement('div');
+  el.className = 'itin-day';
+  el.innerHTML = `<div class="dnum">${day.d}</div><h4>${day.t}</h4><ul>${day.items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+  itinGrid.appendChild(el);
+});
+
+/* Back to top */
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', ()=>{
+  toTop.classList.toggle('show', window.scrollY > 500);
+});
+toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+</script>
+</body>
+</html>
